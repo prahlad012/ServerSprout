@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card mt-4 shadow-sm">
+            <div class="card-header bg-warning text-dark">
+                <h4>AI Assistant Panel</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="/ai/ask" class="mb-3">
+                    <div class="input-group">
+                        <input type="text" class="form-control" name="user_query" placeholder="Ask ServerSprout AI..." required>
+                        <button class="btn btn-dark" type="submit">Send</button>
+                    </div>
+                </form>
+                <div>
+                    <h5 class="mt-4">AI Diagnostic Results</h5>
+                    {% if diagnostics %}
+                        <ul class="list-group">
+                            {% for result in diagnostics %}
+                                <li class="list-group-item">{{ result }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <p>No diagnostics available yet.</p>
+                    {% endif %}
+                </div>
+                <div class="mt-4">
+                    <h5>Recent AI Chat Responses</h5>
+                    <div class="bg-light p-3" style="min-height:100px;">
+                        {% if ai_history %}
+                            {% for msg in ai_history %}
+                                <div><strong>User:</strong> {{ msg.user }}</div>
+                                <div><strong>AI:</strong> {{ msg.ai }}</div>
+                                <hr>
+                            {% endfor %}
+                        {% else %}
+                            <span>No messages yet.</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

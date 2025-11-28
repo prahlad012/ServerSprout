@@ -1,0 +1,16 @@
+{
+  "gstin": "10GOIPD6810M1Z1",
+  "fp": "102025",
+  "b2cs": {
+    "inv": [
+      {
+        "sply_ty": "INTRA",
+        "typ": "OE",
+        "txval": 7509.52,
+        "iamt": 248.38,
+        "camt": 63.55,
+        "samt": 63.55
+      }
+    ]
+  }
+}
